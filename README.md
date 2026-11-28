@@ -85,22 +85,10 @@ $ npx json-server server.json -p 3333
 The first build must be through USB connection, so connect your device (or just open your emulator) and run:
 
 ```
-$ yarn react-native run-android
-```
-
-Or
-
-```
-$ npx react-native run-android
-```
-
-In the next times you can just run the Metro Bundler server:
-
-```
 $ yarn start
 ```
 
-Or:
+Or
 
 ```
 $ npm run start
