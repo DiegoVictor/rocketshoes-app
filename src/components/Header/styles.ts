@@ -1,8 +1,8 @@
 import styled from 'styled-components/native';
+import Rocketshoes from '../../assets/rocketshoes.png';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import Rocketshoes from '~/assets/rocketshoes.png';
-
-export const Container = styled.View`
+export const Container = styled(SafeAreaView)`
   background: #191920;
   flex-direction: row;
   height: 64px;
