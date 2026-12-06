@@ -1,6 +1,6 @@
 import styled from 'styled-components/native';
 
-export const Container = styled.View`
+export const CartItems = styled.View`
   background-color: #fff;
   border-radius: 4px;
   padding: 10px;
@@ -46,7 +46,7 @@ export const Quantity = styled.View`
 `;
 
 export const QuantityAmount = styled.TextInput.attrs({
-  readonly: true,
+  readOnly: true,
 })`
   background-color: #fff;
   border: 1px solid #ddd;
@@ -95,12 +95,14 @@ export const FinishText = styled.Text`
   text-transform: uppercase;
 `;
 
-export const Center = styled.View`
+export const EmptyCart = styled.View`
   align-items: center;
   justify-content: center;
+  flex: 1;
 `;
 
-export const Empty = styled.Text`
+export const EmptyCartText = styled.Text`
+  color: #fff;
   font-size: 24px;
   font-weight: bold;
   margin-top: 18px;
