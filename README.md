@@ -58,8 +58,8 @@ Configure your environment variables and remember to start the [API](https://git
 
 In this file you may configure the API's url. Rename the `.env.example` in the root directory to `.env` then just update with your settings.
 
-| key     | description | default                 |
-| ------- | ----------- | ----------------------- |
+| key                 | description | default                 |
+| ------------------- | ----------- | ----------------------- |
 | EXPO_PUBLIC_API_URL | API's url   | `http://localhost:3333` |
 
 ### API
