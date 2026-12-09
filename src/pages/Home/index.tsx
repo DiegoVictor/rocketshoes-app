@@ -1,11 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { MaterialDesignIcons as Icon } from '@react-native-vector-icons/material-design-icons';
+import { MaterialDesignIcons } from '@react-native-vector-icons/material-design-icons';
 import { FlatList, ScrollView } from 'react-native';
-
-import { formatPrice } from '~/util/format';
-import { addToCartRequest } from '~/store/actions/cart';
-import api from '~/services/api';
+import { formatPrice } from '../../helpers/formatPrice';
+import { addToCartRequest } from '../../store/actions/cart';
+import { api } from '../../services/api';
+import { IProduct } from '../../types/product';
+import { ICart, ICartSummary } from '../../types/cart';
 import {
   Container,
   Product,
@@ -18,21 +19,24 @@ import {
   AmountText,
 } from './styles';
 
-export default () => {
-  const [products, setProducts] = useState([]);
-
-  const amount = useSelector(state => {
-    return state.cart.reduce((sum, product) => {
-      sum[product.id] = product.amount;
-      return sum;
-    }, {});
-  });
-
+export const Home = () => {
   const dispatch = useDispatch();
+
+  const [products, setProducts] = useState<IProduct[]>([]);
+  const amount = useSelector<{ cart: ICart }, ICartSummary>(state => {
+    if (Array.isArray(state.cart) && state.cart.length > 0) {
+      return state.cart.reduce<ICartSummary>((sum, product) => {
+        sum[product.id] = product.amount;
+        return sum;
+      }, {});
+    }
+
+    return {};
+  });
 
   useEffect(() => {
     (async () => {
-      const response = await api.get('products');
+      const response = await api.get<IProduct[]>('products');
       const data = response.data.map(product => ({
         ...product,
         priceFormatted: formatPrice(product.price),
@@ -58,10 +62,16 @@ export default () => {
               </Price>
               <AddButton
                 testID={`product_add_${item.id}`}
-                onPress={() => dispatch(addToCartRequest(item.id))}
+                onPress={() => {
+                  dispatch(addToCartRequest(item.id));
+                }}
               >
                 <Amount>
-                  <Icon name="add-shopping-cart" color="#FFF" size={20} />
+                  <MaterialDesignIcons
+                    name="cart-plus"
+                    color="#FFF"
+                    size={20}
+                  />
                   <AmountText>{amount[item.id] || 0}</AmountText>
                 </Amount>
                 <AddButtonText>Adicionar</AddButtonText>
