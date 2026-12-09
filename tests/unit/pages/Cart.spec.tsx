@@ -1,13 +1,13 @@
 import { render, fireEvent } from '@testing-library/react-native';
-import { Cart } from '../../src/pages/Cart';
+import { Cart } from '../../../src/pages/Cart';
 import {
   removeFromCart,
   updateAmountRequest,
-} from '../../src/store/actions/cart';
-import { factory } from '../utils/factory';
-import { ICartItem } from '../../src/types/cart';
+} from '../../../src/store/actions/cart';
+import { factory } from '../../utils/factory';
+import { ICartItem } from '../../../src/types/cart';
 
-jest.mock('../../src/helpers/formatPrice', () => {
+jest.mock('../../../src/helpers/formatPrice', () => {
   return {
     formatPrice: (value: number) => `R$ ${value.toFixed(2)}`,
   };

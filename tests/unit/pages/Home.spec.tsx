@@ -1,17 +1,17 @@
 import { fireEvent, act, render, waitFor } from '@testing-library/react-native';
-import { Home } from '../../src/pages/Home';
-import { addToCartRequest } from '../../src/store/actions/cart';
-import { factory } from '../utils/factory';
-import { ICartItem } from '../../src/types/cart';
+import { Home } from '../../../src/pages/Home';
+import { addToCartRequest } from '../../../src/store/actions/cart';
+import { factory } from '../../utils/factory';
+import { ICartItem } from '../../../src/types/cart';
 
-jest.mock('../../src/helpers/formatPrice', () => {
+jest.mock('../../../src/helpers/formatPrice', () => {
   return {
     formatPrice: (value: number) => `R$ ${value.toFixed(2)}`,
   };
 });
 
 const mockGet = jest.fn();
-jest.mock('../../src/services/api', () => {
+jest.mock('../../../src/services/api', () => {
   return {
     api: {
       get: () => mockGet(),
